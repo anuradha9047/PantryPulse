@@ -1,0 +1,134 @@
+<% layout("./layouts/boilerplate.ejs") -%>
+<body>
+  <main class="container dashboard py-4 py-lg-5">
+    <section
+      class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4"
+    >
+      <div class="col-6 col-xl-3">
+        <p class="eyebrow">YOUR KITCHEN, IN CONTROL</p>
+
+        <div class="d-flex align-items-center gap-3 mt-3 mt-lg-0">
+          <h3 class="user-greeting">
+            <span class="avatar"> <%= (currUser?.username || 'U').charAt(0).toUpperCase() %> </span>
+            Hi,
+            <%= currUser?.name || 'User' %>
+          </h3>
+        </div>
+        <small class="text-muted mb-0">
+          Track your groceries, use food before it expires, and shop smarter.
+        </small>
+      </div>
+      <a href="/pantry/new" class="btn btn-pantry"><i class="bi bi-plus-lg"></i> Add Grocery</a>
+    </section>
+
+    <section class="row g-3 mb-4" aria-label="Pantry summary">
+      <div class="col-6 col-xl-3">
+        <article class="card summary-card h-100">
+          <span class="summary-icon amber">
+            <i class="bi bi-basket2"></i>
+          </span>
+          <div>
+            <p>Total Items</p>
+            <h2><%= pantryCount.total %></h2>
+            <small>Items in your pantry</small>
+          </div>
+        </article>
+      </div>
+      <div class="col-6 col-xl-3">
+        <article class="card summary-card h-100">
+          <span class="summary-icon orange">
+            <i class="bi bi-clock-history"></i>
+          </span>
+          <div>
+            <p>Expiring Soon</p>
+            <h2><%= pantryCount.expiringSoon %></h2>
+            <small>Within the next 3 days</small>
+          </div>
+        </article>
+      </div>
+      <div class="col-6 col-xl-3">
+        <article class="card summary-card h-100">
+          <span class="summary-icon red">
+            <i class="bi bi-exclamation-circle"></i>
+          </span>
+          <div>
+            <p>Expired Items</p>
+            <h2><%= pantryCount.expired %></h2>
+            <small>Need your attention</small>
+          </div>
+        </article>
+      </div>
+      <div class="col-6 col-xl-3">
+        <article class="card summary-card h-100">
+          <span class="summary-icon green">
+            <i class="bi bi-cart-check"></i>
+          </span>
+          <div>
+            <p>Shopping List</p>
+            <h2><%= shopCount %></h2>
+            <small>Items to pick up</small>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="row g-4 mb-4">
+      <div class="col-12 col-lg-6" id="shopping-list">
+        <div class="panel h-100">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">PLAN AHEAD</p>
+              <h2>Shopping list</h2>
+            </div>
+            <a class="text-link" href="/pantry/shoplist"
+              >View all <i class="bi bi-arrow-right"></i
+            ></a>
+          </div>
+          <div class="shopping-items">
+            <label class="shopping-item"
+              ><input type="checkbox" /><span>Whole wheat bread</span><small>Bakery</small></label
+            ><label class="shopping-item"
+              ><input type="checkbox" /><span>Eggs</span><small>Dairy</small></label
+            ><label class="shopping-item"
+              ><input type="checkbox" /><span>Olive oil</span><small>Pantry</small></label
+            >
+          </div>
+          <a href="/pantry/shoplist" class="btn btn-outline-brown w-100">+ Add to shopping list</a>
+        </div>
+      </div>
+      <div class="col-12 col-lg-6" id="suggestions">
+        <div class="panel h-100">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">MAKE THE MOST OF WHAT YOU HAVE</p>
+              <h2>Food suggestions</h2>
+            </div>
+            <span class="suggestion-sparkle"><i class="bi bi-stars"></i></span>
+          </div>
+          <div class="suggestion-feature">
+            <div class="recipe-emoji">🥗</div>
+            <div>
+              <span class="recipe-tag">QUICK & EASY</span>
+              <h3>Fresh garden salad</h3>
+              <p>Use your tomatoes and spinach before they expire.</p>
+              <a class="text-link" href="/pantry/foodsuggestions"
+                >Explore recipe ideas <i class="bi bi-arrow-right"></i
+              ></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="add-grocery-banner" id="add-grocery">
+      <div>
+        <h2>Ready to update your pantry?</h2>
+        <p>Add groceries and let PantryPulse help you keep everything fresh.</p>
+      </div>
+      <a href="/pantry/new" class="btn btn-pantry" id="demoAddButton" type="button">
+        <i class="bi bi-plus-lg"></i> Add Grocery
+      </a>
+      <div id="expiryAlertContainer"></div>
+    </section>
+  </main>
+</body>

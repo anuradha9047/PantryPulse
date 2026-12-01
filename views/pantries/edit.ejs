@@ -1,0 +1,122 @@
+<% layout("./layouts/boilerplate.ejs") -%>
+<body>
+  <h4 class="text-center mt-4 mb-3">Edit Your Pantry</h4>
+  <div class="row">
+    <div class="col-11 col-sm-9 col-md-7 col-lg-7 col-xl-7 mx-auto">
+      <form
+        method="POST"
+        action="/pantry"
+        class="form-control p-4 mb-3 shadow-sm rounded-3 bg-light needs-validation"
+        novalidate
+        data-bs-validate
+      >
+        <div class="row g-3">
+          <div class="row">
+            <div class="col-12 col-md-6 mt-3">
+              <label class="form-label" for="foodName">Food Name</label>
+              <input
+                name="pantry[foodName]"
+                value="<%=pantry.foodName %>"
+                type="text"
+                class="form-control"
+                id="foodName"
+                required
+              />
+              <div class="invalid-feedback" id="foodNameFeedback">Please enter food name</div>
+            </div>
+
+            <div class="col-12 col-md-6 mt-3">
+              <label class="form-label" for="foodType">Food Type</label>
+              <input
+                name="pantry[foodType]"
+                value="<%=pantry.foodType %>"
+                type="text"
+                class="form-control"
+                id="foodType"
+                required
+              />
+              <div class="invalid-feedback" id="foodTypeFeedback">Please enter food type</div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-12 col-md-6 mt-3">
+              <label class="form-label" for="brandName">Brand</label>
+              <input
+                name="pantry[brandName]"
+                value="<%=pantry.brand %>"
+                type="text"
+                class="form-control"
+              />
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-12 col-md-6 mt-3">
+              <label class="form-label" for="quantity">Quantity</label>
+              <input
+                name="pantry[quantity]"
+                value="<%=pantry.quantity %>"
+                type="number"
+                id="quantity"
+                required
+              />
+              <div class="invalid-feedback" id="quantityFeedback">Please enter quantity</div>
+            </div>
+
+            <div class="col-12 col-md-6 mt-3">
+              <label class="form-label" for="unit">Unit</label>
+              <input name="pantry[unit]" value="<%=pantry.unit %>" id="unit" type="text" required />
+              <div class="invalid-feedback" id="unitFeedback">Please enter unit</div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-12 col-md-6 mt-3">
+              <label for="purchaseDate" class="form-label">Purchased-Date : </label>
+              <input
+                name="pantry[purchaseDate]"
+                value="<%=pantry.purchaseDate %>"
+                type="date"
+                class="form-control"
+                id="purchaseDate"
+                required
+              />
+              <div class="invalid-feedback" id="purchaseDateFeedback">
+                Purchase date is required
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6 mt-3">
+              <label for="entryDate" class="form-label">Entry-Date : </label>
+              <input
+                name="pantry[entryDate]"
+                value="<%=pantry.entryDate %>"
+                type="date"
+                class="form-control"
+              />
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-12 col-md-6 mt-3">
+              <label for="expiryDate" class="form-label">Expiry-Date</label>
+              <input
+                name="pantry[expiryDate]"
+                value="<%=pantry.expiryDate %>"
+                type="date"
+                class="form-control"
+              />
+            </div>
+
+            <div class="col-12 col-md-6 mt-3">
+              <label for="status" class="form-label">Status</label>
+              <br />
+              <input name="pantry[status]" value="<%=pantry.status %>" type="text" />
+            </div>
+          </div>
+        </div>
+        <button class="btn btn-dark add-btn my-3">Edit</button>
+      </form>
+    </div>
+  </div>
+  <script src="/js/dashboard.js"></script>
+</body>

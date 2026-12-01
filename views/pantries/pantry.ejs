@@ -1,0 +1,215 @@
+<% layout("./layouts/boilerplate.ejs") -%>
+<%
+const foodIcons = {
+    fruit: "fa-apple-whole",
+    vegetable: "fa-carrot",
+    dairy: "fa-cow",
+    meat: "fa-drumstick-bite",
+    beverages: "fa-mug-hot",
+    snack: "fa-cookie-bite",
+    grain: "fa-wheat-awn",
+    bakery: "fa-bread-slice",
+    frozen: "fa-snowflake",
+    spice: "fa-pepper-hot",
+    other: "fa-basket-shopping"
+};
+%>
+<body>
+  <div>
+    <% if(allPantries.length > 0){%>
+    <section class="alert-panel my-4">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">DON'T LET GOOD FOOD GO TO WASTE</p>
+          <h2>Expiry alerts</h2>
+        </div>
+      </div>
+
+      <div class="row g-3">
+        <% for (let pantry of allPantries) { %> <% let icon = foodIcons[pantry.foodType] ||
+        "fa-basket-shopping"; %> <% if( pantry.daysLeft < 0){ %>
+        <div class="col-12 col-lg-4">
+          <a href="/pantry/<%= pantry._id %>" style="text-decoration: none">
+            <article class="alert-item">
+              <span class="food-icon">
+                <i class="fa-solid <%= icon %>" style="color: #dc4545"></i>
+              </span>
+
+              <div class="flex-grow-1">
+                <h3><%= pantry.foodName %></h3>
+                <p><%= pantry.quantity %> <%= pantry.unit %> has left</p>
+              </div>
+
+              <span class="badge expired" style="color: #dc4545"> Expired </span>
+            </article>
+          </a>
+        </div>
+
+        <% } else if(pantry.daysLeft == 0 ){%>
+        <div class="col-12 col-lg-4">
+          <a href="/pantry/<%= pantry._id %>" style="text-decoration: none">
+            <article class="alert-item">
+              <span class="food-icon">
+                <i class="fa-solid <%= icon %>" style="color: #dc4545"></i>
+              </span>
+              <div class="flex-grow-1">
+                <h3><%= pantry.foodName %></h3>
+                <p><%= pantry.quantity %> <%= pantry.unit %> has left</p>
+              </div>
+              <span class="badge expired" style="background-color: #fce4e4; color: #b42318">
+                Expiring Today
+              </span>
+            </article>
+          </a>
+        </div>
+        <% } else if(pantry.daysLeft <= 3 ){%>
+        <div class="col-12 col-lg-4">
+          <a href="/pantry/<%= pantry._id %>" style="text-decoration: none">
+            <article class="alert-item">
+              <span class="food-icon">
+                <i class="fa-solid <%= icon %>" style="color: #dc4545"></i>
+              </span>
+              <div class="flex-grow-1">
+                <h3><%= pantry.foodName %></h3>
+                <p><%= pantry.quantity %> <%= pantry.unit %> has left</p>
+              </div>
+              <span class="badge expired" style="background-color: #fbe8dd; color: #a34f28">
+                Expiring Soon
+              </span>
+            </article>
+          </a>
+        </div>
+        <% } %>
+        <% } %>
+      </div>
+    </section>
+    <% } %>
+    <section class="panel my-4" id="pantry">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">WHAT'S IN YOUR KITCHEN?</p>
+          <h2>My pantry</h2>
+        </div>
+        <a href="/pantry/new" class="btn btn-outline-brown btn-sm">+ Add item</a>
+      </div>
+      <div class="d-flex flex-column flex-lg-row justify-content-between gap-3 mb-4">
+        <form method="GET" action="/pantry/search">
+          <label class="search-box">
+            <i class="bi bi-search"></i>
+            <input
+              id="pantrySearch"
+              type="search"
+              name="search"
+              placeholder="Search your groceries..."
+              aria-label="Search groceries"
+            />
+          </label>
+        </form>
+        <div class="d-flex flex-wrap gap-2">
+          <a href="/pantry/mypantry">
+            <button class="filter-chip selected" data-filter="all">All items</button>
+          </a>
+
+          <a href="/pantry/filter?category=fruits">
+            <button class="filter-chip" data-filter="Fruits">Fruits</button>
+          </a>
+          <a href="/pantry/filter?category=vegetables">
+            <button class="filter-chip" data-filter="Vegetables">Vegetables</button>
+          </a>
+          <a href="/pantry/filter?category=dairy">
+            <button class="filter-chip" data-filter="Dairy">Dairy</button>
+          </a>
+          <a href="/pantry/filter?category=grains">
+            <button class="filter-chip" data-filter="Grains">Grains</button>
+          </a>
+        </div>
+      </div>
+      <div class="row g-3" id="groceryGrid">
+        <% if(!allPantries || allPantries.length === 0) {%>
+        <div class="card" style="max-width: 320px">
+          <div class="card-body">
+            <p class="card-title">
+              Your Pantry is Empty!. Add Items and Start Organizing Your Kitchen From Today.
+            </p>
+
+            <a class="btn btn-dark add-btn my-3" href="/pantry/new">Start Adding</a>
+          </div>
+        </div>
+
+        <% } %>
+        <% for(let pantry of allPantries){ %>
+        <%const icon =
+        foodIcons[pantry.foodType?.toLowerCase()] || "fa-basket-shopping";%>
+        <% if (pantry.daysLeft
+        < 0){ %>
+        <div class="col-6 col-lg-3 grocery-column">
+          <a href="/pantry/<%= pantry._id %>" style="text-decoration: none">
+            <article class="card grocery-card h-100">
+              <div class="grocery-visual peach">
+                <i class="fa-solid <%= icon %>"></i>
+                <span class="category-label"><%= pantry.foodType %></span>
+              </div>
+
+              <div class="card-body">
+                <div class="d-flex justify-content-between flex-wrap gap-1">
+                  <h3><%= pantry.foodName %></h3>
+                  <span class="status-fresh"><%= pantry.status %></span>
+                </div>
+                <p>Quantity: <%=pantry.quantity %><%=pantry.unit%></p>
+                <div class="grocery-meta">
+                  <span style="color: #dc4545"
+                    >Expired
+                    <%= pantry.expiryDate.toLocaleDateString("en-IN", {
+                                day: "2-digit",
+                                 month: "short"
+                            }) %>
+                  </span>
+                  <form method="POST" action="/pantry/<%= pantry._id %>?_method=DELETE">
+                    <button style="border: none">
+                      <span> <i class="fa-solid fa-trash"></i></span>
+                    </button>
+                  </form>
+                </div>
+              </div>
+            </article>
+          </a>
+        </div>
+        <% }else {%>
+        <div class="col-6 col-lg-3 grocery-column">
+          <a href="/pantry/<%= pantry._id %>" style="text-decoration: none">
+            <article class="card grocery-card h-100" data-name="Apples" data-category="Fruits">
+              <div class="grocery-visual peach">
+                <i class="fa-solid <%= icon %>"></i>
+                <span class="category-label"><%= pantry.foodType %></span>
+              </div>
+              <div class="card-body">
+                <div class="d-flex justify-content-between flex-wrap gap-1">
+                  <h3><%= pantry.foodName %></h3>
+                  <span class="status-fresh"><%= pantry.status %></span>
+                </div>
+                <p>Quantity: <%=pantry.quantity %><%=pantry.unit%></p>
+                <div class="grocery-meta">
+                  <span
+                    >Expires
+                    <%= pantry.expiryDate.toLocaleDateString("en-IN", {
+                                day: "2-digit",
+                                 month: "short"
+                            }) %>
+                  </span>
+                  <form method="POST" action="/pantry/<%= pantry._id %>?_method=DELETE">
+                    <button style="border: none">
+                      <span> <i class="fa-solid fa-trash"></i></span>
+                    </button>
+                  </form>
+                </div>
+              </div>
+            </article>
+          </a>
+        </div>
+        <% } %>
+        <% } %>
+      </div>
+      <p class="empty-state mt-3" id="emptyState" hidden>No groceries match your search.</p>
+    </section>
+  </div>
+</body>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pantry-Pulse</title>
+    <link href="/css/index.css" rel="stylesheet" />
+    <link href="/css/style.css" rel="stylesheet" />
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+      integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-md border-bottom sticky-top">
+      <div class="container-fluid">
+        <a class="navbar-logo" href="/"
+          ><div>
+            <img src="/images/PantryLogo1.png" alt="PantryPulse-Logo" class="navbar-img" />
+            Pantry<span class="logo-highlighted">Pulse</span>
+          </div></a
+        >
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarSupportedContent"
+          aria-controls="navbarSupportedContent"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <!-- <div class="collapse navbar-collapse nav-links" id="navbarSupportedContent">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a class="nav-link" aria-current="page" href="/pantry">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/pantry">Features</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/pantry">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/pantry">How it works</a>
+            </li>
+          </ul>
+        </div> -->
+
+        <div class="nav-btn">
+          <a href="/signup" class="btn-outline theme-success btn-primary">Get Started!</a>
+          <a href="/login" class="btn-outline theme-success btn-login">Login</a>
+        </div>
+      </div>
+    </nav>
+    <section class="hero" id="home">
+      <div class="container hero-container">
+        <div class="hero-content">
+          <span class="hero-badge"> Smarter Pantry · Less Food Waste </span>
+
+          <h1>
+            Manage Your Pantry.
+            <span>Eat Fresh, Waste Less.</span>
+          </h1>
+
+          <p>
+            Track your groceries, monitor expiry dates, and discover smarter ways to use the food
+            you already have.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="/signup" class="btn-primary"> Get Started → </a>
+
+            <a href="#features" class="btn-secondary"> Explore Features </a>
+          </div>
+        </div>
+
+        <div class="hero-image">
+          <img src="/images/refrigerator.png" alt="Organized pantry with fresh groceries" />
+        </div>
+      </div>
+    </section>
+    <div class="mx-4 features" id="features" style="scroll-margin-top: 90px">
+      <div class="features-container">
+        <div class="card feature-card">
+          <div class="card-body">
+            <i class="fa-solid fa-clipboard-list"></i>
+            <h3 class="card-title">Track Inventory</h3>
+            <p class="card-text">Know what you have at a glance.</p>
+          </div>
+        </div>
+        <div class="card feature-card">
+          <div class="card-body">
+            <i class="fa-solid fa-calendar-days"></i>
+            <h3 class="card-title">Expiry Alerts</h3>
+            <p class="card-text">Get notified before food expires.</p>
+          </div>
+        </div>
+        <div class="card feature-card">
+          <div class="card-body">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <h3 class="card-title">Smart Shopping Lists</h3>
+            <p class="card-text">Never run out of essentials.</p>
+          </div>
+        </div>
+        <div class="card feature-card">
+          <div class="card-body">
+            <i class="fa-solid fa-heart-pulse"></i>
+            <h3 class="card-title">Food suggestions</h3>
+            <p class="card-text">Get healthy meal ideas based on what you have.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <%- include("../includes/footer.ejs") %>
+  </body>
+</html>

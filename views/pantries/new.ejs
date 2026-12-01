@@ -1,0 +1,127 @@
+<% layout("./layouts/boilerplate.ejs") -%>
+<body>
+  <h4 class="text-center mt-4 mb-3">Add New Pantry</h4>
+  <div class="row">
+    <div class="col-11 col-sm-9 col-md-7 col-lg-7 col-xl-7 mx-auto">
+      <form
+        method="POST"
+        action="/pantry"
+        class="form-control p-4 mb-3 shadow-sm rounded-3 bg-light needs-validation"
+        novalidate
+        data-bs-validate
+      >
+        <div class="row g-3">
+          <div class="row">
+            <div class="col-12 col-md-6 mt-3">
+              <label class="form-label" for="foodName">Enter Food Name</label>
+              <input
+                name="pantry[foodName]"
+                placeholder="Food Name"
+                type="text"
+                class="form-control"
+                id="foodName"
+                required
+              />
+              <div class="invalid-feedback" id="foodNameFeedback">Please enter Food name</div>
+            </div>
+
+            <div class="col-12 col-md-6 mt-3">
+              <label class="form-label" for="foodType">Enter Food Type</label>
+              <input
+                name="pantry[foodType]"
+                placeholder="Food Type"
+                type="text"
+                class="form-control"
+                id="foodType"
+                required
+              />
+              <div class="invalid-feedback" id="foodTypeFeedback">Please enter Food type</div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-12 col-md-6 mt-3">
+              <label class="form-label" for="brandName">Enter Brand</label>
+              <input
+                name="pantry[brandName]"
+                placeholder="Brand Name"
+                type="text"
+                class="form-control"
+              />
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-12 col-md-6 mt-3">
+              <label class="form-label" for="quantity">Enter Quantity</label>
+              <input
+                name="pantry[quantity]"
+                placeholder="Quantity"
+                class="form-control"
+                id="quantity"
+                type="number"
+                required
+              />
+              <div class="invalid-feedback" id="quantityFeedback">Please enter quantity</div>
+            </div>
+
+            <div class="col-12 col-md-6 mt-3">
+              <label class="form-label" for="unit">Unit</label>
+              <br />
+              <input name="pantry[unit]" type="text" id="unit" class="form-control" required />
+              <div class="invalid-feedback" id="unitFeedback">Please enter unit</div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-12 col-md-6 mt-3">
+              <label for="purchaseDate" class="form-label">Purchase-Date : </label>
+              <input
+                name="pantry[purchaseDate]"
+                placeholder="Purchase Date"
+                type="date"
+                class="form-control"
+                id="purchaseDate"
+                required
+              />
+              <div class="invalid-feedback" id="purchaseDateFeedback">Purchase date required</div>
+            </div>
+
+            <div class="col-12 col-md-6 mt-3">
+              <label for="entryDate" class="form-label">Entry-Date : </label>
+              <input
+                name="pantry[entryDate]"
+                placeholder="Today's Date"
+                type="date"
+                class="form-control"
+                id="entryDate"
+                required
+              />
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-12 col-md-6 mt-3">
+              <label for="expiryDate" class="form-label">Expiry-Date</label>
+              <input
+                name="pantry[expiryDate]"
+                placeholder="Expiry Date"
+                type="date"
+                class="form-control"
+                id="expiryDate"
+                required
+              />
+              <div id="expiryDateFeedback" class="invalid-feedback">Please enter expiry date</div>
+            </div>
+
+            <div class="col-12 col-md-6 mt-3">
+              <label for="status" class="form-label">Status</label>
+              <br />
+              <input name="pantry[status]" value="Available" type="text" required />
+            </div>
+          </div>
+        </div>
+        <button class="btn btn-dark add-btn my-3">Add Pantry</button>
+      </form>
+    </div>
+  </div>
+  <script src="/js/script.js"></script>
+</body>

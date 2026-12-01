@@ -1,0 +1,81 @@
+<% layout("./layouts/boilerplate.ejs") -%>
+<style>
+  #show-pantry .btns {
+    display: flex;
+    justify-content: space-between;
+  }
+</style>
+<body>
+  <section class="row g-4 my-4">
+    <div class="col-12 col-lg-6" id="show-pantry">
+      <div class="panel h-100">
+        <div class="section-heading">
+          <div>
+            <h2><%=pantry.foodName %></h2>
+          </div>
+        </div>
+        <div class="shopping-items">
+          <label class="shopping-item">
+            <span
+              >Expires on :<%= pantry.expiryDate.toLocaleDateString("en-IN", {
+                                day: "2-digit",
+                                 month: "short"
+                            }) %>
+            </span>
+          </label>
+          <label class="shopping-item">
+            <span
+              >Purchased on : Expires
+              <%= pantry.purchaseDate.toLocaleDateString("en-IN", {
+                                day: "2-digit",
+                                 month: "short"
+                            }) %>
+            </span>
+          </label>
+          <label class="shopping-item">
+            <span
+              ><%=pantry.quantity %>
+              <%= pantry.unit %>
+              has left.</span
+            >
+          </label>
+        </div>
+        <div class="btns">
+          <a href="/pantry/<%= pantry._id %>/edit" class="btn btn-dark add-btn my-3">Edit Pantry</a>
+          <form method="POST" action="/pantry/<%= pantry._id %>?_method=DELETE">
+            <button class="btn btn-dark add-btn my-3" style="background-color: #e87945">
+              Remove
+            </button>
+          </form>
+        </div>
+        <div class="btns">
+          <a href="/pantry/shoplist" class="btn btn-outline-brown my-3">+ Add to shopping list</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-lg-6" id="suggestions">
+      <div class="panel h-100">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Know what you're eating</p>
+            <h2>Nutrients</h2>
+          </div>
+          <span class="suggestion-sparkle"><i class="bi bi-stars"></i></span>
+        </div>
+        <div class="food-nutrients">
+          <% for(let nutrient of ( food.nutrients || [])){ %>
+          <div class="nutrient-info">
+            <div>
+              <span class="nutrient"
+                ><%= nutrient.name %>
+                :
+                <%= nutrient.value %><%= nutrient.unit %>
+              </span>
+            </div>
+          </div>
+          <% } %>
+        </div>
+      </div>
+    </div>
+  </section>
+</body>

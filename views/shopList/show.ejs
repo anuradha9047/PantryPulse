@@ -1,0 +1,94 @@
+<% layout("./layouts/boilerplate.ejs") -%>
+<body>
+  <main class="container dashboard py-4 py-lg-5">
+    <section
+      class="d-flex flex-column flex-md-row justify-content-center align-items-center gap-3 mb-4"
+    >
+      <div class="col-12 col-lg-6">
+        <div class="panel h-100">
+          <div class="section-heading">
+            <div class="d-flex flex-column justify-content-center align-items-center">
+              <h2>
+                Shopping List
+                <button
+                  type="button"
+                  data-bs-toggle="modal"
+                  data-bs-target="#addShoppingItem"
+                  class="btn btn-outline-brown"
+                  style="color: #6b3f26"
+                >
+                  <i class="fa-solid fa-plus"></i>
+                </button>
+              </h2>
+            </div>
+            <p class="eyebrow">What you need to buy</p>
+          </div>
+          <div class="listItems">
+            <% if(shoppingList.length === 0) {%>
+            <div
+              class="d-flex flex-column flex-md-row justify-content-center align-items-center sm-shadow"
+            >
+              <p class="eyebrow" style="font-weight: bold; font-size: 1rem">
+                Your shopping list is empty
+              </p>
+            </div>
+            <% } %>
+            <ol>
+              <% for(list of shoppingList) { %>
+
+              <li class="nutrient">
+                <form method="POST" action="/pantry/shoplist/<%= list._id %>?_method=DELETE">
+                  <span style="margin-right: 5rem"> <%= list.item %> - <%= list.quantity %> </span>
+
+                  <button style="border: none">
+                    <span> <i class="fa-solid fa-trash"></i></span>
+                  </button>
+                </form>
+              </li>
+
+              <% } %>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="modal fade" id="addShoppingItem" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Add Shopping Item</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+
+          <form action="/pantry/shoplist" method="POST">
+            <div class="modal-body">
+              <div class="mb-3">
+                <label class="form-label">Food Name</label>
+                <input
+                  type="text"
+                  name="shoplist[item]"
+                  class="form-control"
+                  placeholder="e.g. Milk, Bread, Eggs"
+                  required
+                />
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Quantity</label>
+                <input name="shoplist[quantity]" class="form-control" type="text" required />
+              </div>
+            </div>
+
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                Cancel
+              </button>
+
+              <button type="submit" class="btn btn-warning">Add to List</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>

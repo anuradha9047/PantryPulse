@@ -1,0 +1,117 @@
+<nav class="navbar navbar-expand-lg pantry-navbar sticky-top">
+  <div class="container-fluid px-lg-5">
+    <!-- Brand -->
+    <a class="navbar-brand brand d-flex align-items-center" href="/pantry/dashboard">
+      <img
+        src="/images/PantryLogo1.png"
+        alt="PantryPulse logo"
+        width="42"
+        height="42"
+        class="me-2 brand-logo"
+      />
+      <span style="color: #6b3f26">
+        Pantry<span class="brand-accent" style="color: #e87945">Pulse</span>
+      </span>
+    </a>
+
+    <!-- Mobile Toggle -->
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#mainNavbar"
+      aria-controls="mainNavbar"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Collapsible Content -->
+    <div class="collapse navbar-collapse" id="mainNavbar">
+      <!-- Navigation Links -->
+      <ul class="navbar-nav ms-lg-4 me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link" href="/pantry/dashboard">Dashboard</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="/pantry/mypantry">My Pantry</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="/pantry/shoplist">Shopping List</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="/pantry/foodsuggestions">Food Suggestions</a>
+        </li>
+      </ul>
+
+      <!-- Navbar Actions -->
+      <div class="navbar-actions d-flex align-items-center gap-3">
+        <% if(currUser){ %>
+        <a href="/logout" class="btn btn-outline-brown btn-login"> Logout </a>
+        <% } %>
+
+        <!-- Sound Button -->
+        <button type="button" id="toggleSound" class="btn btn-warning sound-btn">
+          <i class="fa-solid fa-volume-xmark"></i>
+          <span>Enable Sound</span>
+        </button>
+
+        <!-- Notification Dropdown -->
+        <div class="dropdown notification-wrapper">
+          <button
+            class="btn notification-btn position-relative"
+            type="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+          >
+            <i class="fa-solid fa-bell fs-5"></i>
+
+            <% if (expiryNotifications && expiryNotifications.length > 0) { %>
+            <span
+              class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+            >
+              <%= expiryNotifications.length %>
+            </span>
+            <% } %>
+          </button>
+
+          <ul class="dropdown-menu dropdown-menu-end notification-dropdown p-3">
+            <li>
+              <h6 class="dropdown-header">Expiry Notifications</h6>
+            </li>
+
+            <% if (expiryNotifications && expiryNotifications.length > 0) { %>
+
+            <% for (let notification of expiryNotifications) { %>
+
+            <% if(notification.message){ %>
+            <li class="notification-item">
+              <div class="d-flex gap-2 align-items-start">
+                <i class="fa-solid fa-triangle-exclamation text-danger mt-1"></i>
+
+                <div>
+                  <p class="mb-1"><%= notification.message %></p>
+                </div>
+              </div>
+            </li>
+            <% } %>
+
+            <% } %>
+
+            <% } else { %>
+
+            <li>
+              <p class="text-muted text-center mb-0">No new notifications!</p>
+            </li>
+
+            <% } %>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>

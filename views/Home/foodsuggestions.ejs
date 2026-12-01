@@ -1,0 +1,129 @@
+<% layout("./layouts/boilerplate.ejs") -%>
+<div class="container py-4" style="max-width: 1000px">
+  <div class="card shadow-sm rounded-4 overflow-hidden">
+    <!-- Header -->
+    <div class="p-3 d-flex align-items-center gap-3 food-chat-header">
+      <div class="chat-avatar">
+        <i class="fa-solid fa-utensils"></i>
+      </div>
+
+      <div>
+        <h5 class="mb-1">Food Suggestions</h5>
+        <small>
+          Your personal food assistant
+          <span class="text-success">●</span>
+        </small>
+      </div>
+    </div>
+
+    <!-- Chat Body -->
+    <div class="p-3 p-md-4 chat-body" id="chatBody">
+      <!-- Welcome Message -->
+      <div class="d-flex gap-2 mb-4">
+        <div class="message-avatar">
+          <i class="fa-solid fa-robot"></i>
+        </div>
+
+        <div class="message-bubble ai-bubble">
+          <small class="fw-semibold">PantryPulse Assistant</small>
+
+          <p class="mb-0 mt-2">
+            Hello, <%= currUser.name %>! 👋 Welcome to PantryPulse. I can help you discover
+            delicious recipes using your available pantry ingredients and suggest healthy meals
+            based on your nutritional preferences. What would you like to cook today?
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Suggestions -->
+    <div class="border-top p-3">
+      <small class="text-muted d-block mb-2">Try asking:</small>
+
+      <div class="d-flex flex-wrap gap-2">
+        <button
+          type="button"
+          class="btn btn-sm suggestion-btn quick-suggestion"
+          data-action="health"
+          data-message="Healthy breakfast"
+        >
+          Healthy breakfast
+        </button>
+
+        <button
+          type="button"
+          class="btn btn-sm suggestion-btn quick-suggestion"
+          data-action="health"
+          data-message="High protein meals"
+        >
+          High protein meals
+        </button>
+
+        <button
+          type="button"
+          class="btn btn-sm suggestion-btn quick-suggestion"
+          data-action="health"
+          data-message="Low calorie recipes"
+        >
+          Low calorie recipes
+        </button>
+
+        <button
+          type="button"
+          class="btn btn-sm suggestion-btn quick-suggestion"
+          data-action="pantry"
+          data-message="Recipes from my pantry"
+        >
+          Recipes from my pantry
+        </button>
+      </div>
+    </div>
+
+    <!-- Chat Input -->
+    <div class="p-3 food-chat-header border-top">
+      <form method="POST" action="/pantry/foodsuggestions/chat" id="foodChatForm">
+        <div class="input-group">
+          <input
+            type="text"
+            id="foodMessage"
+            class="form-control"
+            name="message"
+            placeholder="Ask me about recipes or healthy food..."
+            autocomplete="off"
+            required
+          />
+
+          <button type="submit" class="btn btn-warning px-4" id="sendBtn">
+            <i class="fa-solid fa-paper-plane"></i>
+          </button>
+        </div>
+      </form>
+
+      <small class="text-muted d-block mt-2">
+        <i class="fa-solid fa-circle-info"></i>
+        Suggestions are informational, not medical advice.
+      </small>
+    </div>
+  </div>
+  <!-- Recipe Details Modal -->
+  <div class="modal fade" id="recipeModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+      <div class="modal-content rounded-4">
+        <!-- Modal Header -->
+        <div class="modal-header">
+          <h5 class="modal-title fw-semibold" id="recipeTitle">Recipe Details</h5>
+
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+
+        <!-- Modal Body -->
+        <div class="modal-body" id="recipeModalBody">
+          <div class="text-center py-5">
+            <div class="spinner-border text-warning"></div>
+            <p class="mt-2">Loading recipe details...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
