@@ -86,6 +86,10 @@ app.use((req, res, next) => {
   next();
 });
 
+app.get('/', (req, res) => {
+  res.redirect('/pantry');
+});
+
 app.use('/', userRouter);
 app.use('/pantry/shoplist', shoplistRouter);
 app.use('/pantry/foodsuggestions', suggestionRouter);

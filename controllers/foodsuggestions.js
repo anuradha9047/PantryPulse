@@ -1,7 +1,7 @@
 const Pantry = require('../models/pantry.js');
 const axios = require('axios');
 module.exports.foodSuggestion = (req, res) => {
-  res.render('./Home/foodSuggestions', {
+  res.render('./Home/foodsuggestions.ejs', {
     currUser: req.user,
   });
 };
