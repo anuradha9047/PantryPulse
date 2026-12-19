@@ -1,4 +1,4 @@
-# 🥑 PantryPulse – Smart Pantry & Grocery Management System
+# PantryPulse – Smart Pantry & Grocery Management System
 
 **PantryPulse** is a smart pantry and grocery management web application designed to help users organize their groceries, monitor food expiry dates, manage shopping lists, and discover food suggestions using available pantry ingredients.
 
@@ -8,7 +8,7 @@ The application aims to reduce household food waste by helping users keep track 
 
 ---
 
-## 📌 Project Overview
+##  Project Overview
 
 Managing groceries and remembering food expiry dates can be challenging. Items often get forgotten in the pantry and expire before they are used.
 
@@ -18,7 +18,7 @@ The application combines backend functionality, database management, user authen
 
 ---
 
-## ✨ Key Features
+##  Key Features
 
 ### 1. User Authentication
 - Secure user registration and login.
@@ -60,7 +60,7 @@ The application combines backend functionality, database management, user authen
 
 ---
 
-## 🛠️ Technology Stack
+##  Technology Stack
 
 | Technology | Purpose |
 |---|---|
@@ -82,7 +82,7 @@ The application combines backend functionality, database management, user authen
 
 ---
 
-## 🏗️ Application Modules
+## Application Modules
 
 PantryPulse is organized around the following major modules:
 
@@ -93,7 +93,7 @@ PantryPulse is organized around the following major modules:
 - **Food Suggestions Module:** Integrates external APIs to provide food and recipe-related information.
 
 
-## ⚙️ Installation & Setup
+## Installation & Setup
 
 ### Prerequisites
 
@@ -140,7 +140,7 @@ npm start
 ```
 
 
-🔑 API Integrations
+API Integrations
 
 ### USDA FoodData Central API
 
@@ -153,13 +153,13 @@ Used to support recipe discovery and food suggestion functionality.
 Both integrations help provide additional food-related information beyond basic pantry inventory management.
 
 
-🚀 Deployment
+ Deployment
 
 PantryPulse is deployed using **Render** and is accessible through the following link:
 
 **Live Application:** https://pantrypulse-n3ey.onrender.com/pantry
 
-🎯 Project Objectives
+ Project Objectives
 
 - Reduce household food waste through better expiry tracking.
 - Simplify grocery and pantry management.
@@ -169,7 +169,7 @@ PantryPulse is deployed using **Render** and is accessible through the following
 
 ---
 
-## 🔮 Future Enhancements
+##  Future Enhancements
 
 Potential improvements for future versions include:
 
@@ -182,7 +182,7 @@ Potential improvements for future versions include:
 
 ---
 
-## 👩‍💻 Developer
+## Developer
 
 **Anuradha Barman**
 
